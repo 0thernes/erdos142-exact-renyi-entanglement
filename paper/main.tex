@@ -1,0 +1,401 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\rank}{\mathrm{rank}}
+
+\title[Exact-Integer R\'enyi-$\alpha$ Entanglement Splitting and the Pauli Mirage]{%
+Exact-Integer R\'enyi-$\alpha$ Entanglement Splitting, the Pauli R\'enyi-$2$ Mirage,\\
+and the Complete Order-$16$ Subgroup Dichotomy for $4$-AP-Free Extremizer Ensembles}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 15, 2026}
+
+\subjclass[2020]{Primary 11B25, 20D15; Secondary 81P40, 05C65, 68V20}
+\keywords{Erd\H{o}s Problem \#142, $4$-AP-free extremizers, R\'enyi entanglement entropy, bipartite support geometry, groups of order 16, Pauli group, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+For a finite group $G$ and $k \ge 3$, let $\mathcal{E}_k(G)$ denote the ensemble of maximum-size
+right $k$-AP-free subsets of $G$, and form the uniform pure quantum state
+$\lvert\Psi_k(G)\rangle = |\mathcal{E}_k(G)|^{-1/2} \sum_{S \in \mathcal{E}_k(G)} \lvert S \rangle$
+on $\mathbb{C}^{2^G}$. Across any bipartition $G = H \sqcup (G \setminus H)$ induced by an
+index-$2$ subgroup $H \le G$, the reduced density matrix $\rho_H$ carries a full spectrum of
+R\'enyi entanglement entropies $S_\alpha(\rho_H) = \frac{1}{1-\alpha} \log_2 \Tr(\rho_H^\alpha)$.
+
+We establish both the general algebraic spectral law governing bipartite support geometry and
+the \emph{complete, exhaustive, kernel-verified classification} of all $14$ isomorphism classes
+of groups of order~$16$ across all $68$ of their index-$2$ subgroups for $k = 4$:
+\begin{enumerate}
+  \item \textbf{Exact Moment Law for Disjoint Rectangle Unions (Theorem~\ref{thm:moments}):}
+  Whenever the bipartite incidence matrix $M_H$ decomposes into vertex-disjoint complete
+  bipartite blocks $\bigsqcup_{i=1}^B K_{r_i, c_i}$ of areas $A_i = r_i c_i$ and total mass
+  $N = \sum_i A_i$, the $k$-th spectral moment satisfies the exact identity
+  $N^k \Tr(\rho_H^k) = \sum_{i=1}^B A_i^k$ for every integer $k \ge 1$. When all blocks have
+  equal area $A_i = w$ and $B = 2^m$, every R\'enyi entropy collapses identically to the exact
+  integer $S_\alpha(\rho_H) = m$ bits for \emph{all} $\alpha \in [0,\infty]$.
+
+  \item \textbf{Complete $68$-Cut Order-$16$ Dichotomy (Theorem~\ref{thm:atlas}):}
+  Across all $14$ groups of order~$16$ ($68$ index-$2$ subgroups in total), the cuts partition
+  with zero exceptions into exactly four structural phases:
+  $56/68$ \emph{Flat Dyadic Integer} cuts (including $29/29 = 100\%$ of all abelian cuts),
+  $3/68$ \emph{Pauli R\'enyi-$2$ Integer Mirage} cuts,
+  $6/68$ \emph{Non-Flat Rectangular} cuts, and
+  $3/68$ \emph{Genuine Non-Rectangular} cuts.
+
+  \item \textbf{The Pauli $1$-Qubit Three-Phase and R\'enyi-$2$ Integer Mirage Theorem (Theorem~\ref{thm:pauli}):}
+  In the central product $D_8 \circ C_4$ ($\mathrm{SmallGroup}(16,13)$, the $1$-qubit Pauli
+  group, $\alpha_4 = 10$, $|\mathcal{E}_4| = 768$), three of its seven index-$2$ cuts form the
+  non-flat rectangle union $2 K_{16,16} \sqcup 4 K_{8,8}$ with Schmidt spectrum
+  $(1/3, 1/3, 1/12, 1/12, 1/12, 1/12)$: their R\'enyi-$2$ purity satisfies
+  $\Tr(\rho_H^2) = 1/4$---yielding the \emph{exact integer} $S_2 = 2$ bits---yet
+  $\Tr(\rho_H^3) = 11/144 > 1/16$, strictly breaking flatness at every $\alpha \neq 2$
+  ($S_0 = \log_2 6 > S_2 = 2 > S_3 = \frac{1}{2}\log_2(144/11)$). The remaining four cuts of
+  $D_8 \circ C_4$ realize non-flat rectangular ($3$ cuts, $\Tr(\rho^2) = 5/18$) and genuine
+  non-rectangular ($1$ cut, $\Tr(\rho^2) = 7/12$) entanglement, making the single group
+  $D_8 \circ C_4$ simultaneously span three distinct entanglement phases.
+
+  \item \textbf{Complete Separation of the Iso-Spectral Triple (Corollary~\ref{cor:triple}):}
+  The three groups $C_4 \times C_4$, $Q_8 \times C_2$, and $C_4 \rtimes C_4$ share identical
+  element-order spectrum $\{1^1, 2^3, 4^{12}\}$, identical $4$-AP count ($24$), and identical
+  cap size $\alpha_4 = 10$, yet are completely separated by their exact purity spectra
+  ($\{1/8\}$ vs.\ $\{1/2, 1/4\}$ vs.\ $\{1/2, 2/9\text{ non-rectangular}\}$).
+\end{enumerate}
+
+All algebraic theorems and the entire $14$-group, $68$-cut exhaustive atlas are formally
+machine-checked in standalone, zero-Mathlib Lean~4.35.0 using zero \texttt{sorry}, zero
+\texttt{native\_decide}, zero custom axioms, and zero \texttt{Classical.choice}.
+\medskip
+
+\noindent\textbf{Status notice.} Preprint (not peer reviewed). Erd\H{o}s Problem~\#142 remains
+\emph{open}; this work studies finite-group extremizer ensemble geometry associated with
+non-abelian $4$-AP avoidance.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Given a finite group $G$ and an integer $k \ge 3$, let $\alpha_k(G)$ be the maximum cardinality
+of a subset $S \subseteq G$ avoiding all nontrivial right $k$-term arithmetic progressions
+$(a, ag, \dots, ag^{k-1})$ with $k$ distinct elements, and let
+$\mathcal{E}_k(G) := \{S \subseteq G : |S| = \alpha_k(G),\; S\text{ is right }k\text{-AP-free}\}$
+denote the extremizer ensemble. Viewing each subset $S \in \mathcal{E}_k(G)$ as a computational
+basis vector $\lvert S \rangle \in (\mathbb{C}^2)^{\otimes |G|}$, the uniform superposition
+\[
+  \lvert \Psi_k(G) \rangle := \frac{1}{\sqrt{|\mathcal{E}_k(G)|}} \sum_{S \in \mathcal{E}_k(G)} \lvert S \rangle
+\]
+encodes the exact correlation structure of extremal $k$-AP-free sets. For any bipartition
+$G = H \sqcup H^c$ with $H \le G$ an index-$2$ subgroup, write each $S \in \mathcal{E}_k(G)$ as
+a pair $(S \cap H, S \cap H^c)$ and let $M_H$ be the resulting $0$-$1$ bipartite incidence
+matrix whose entries equal $1$ precisely on pairs $(A, B)$ with $A \sqcup B \in \mathcal{E}_k(G)$.
+The reduced density matrix on $H$ is the normalized Gram matrix
+\begin{equation}\label{eq:rho}
+  \rho_H := \frac{1}{N} M_H M_H^\top, \qquad N := |\mathcal{E}_k(G)| = \Tr(M_H M_H^\top),
+\end{equation}
+whose R\'enyi entropies~\cite{Renyi1961} are
+$S_\alpha(\rho_H) = \frac{1}{1-\alpha} \log_2 \Tr(\rho_H^\alpha)$ for $\alpha \in (0,\infty) \setminus \{1\}$,
+with $S_0(\rho_H) = \log_2 \rank(\rho_H)$ and $S_1(\rho_H) = -\Tr(\rho_H \log_2 \rho_H)$.
+
+Earlier empirical observations on small abelian groups suggested that index-$2$ subgroup cuts of
+$4$-AP extremizer ensembles always produce exact integer R\'enyi-$2$ entanglement entropy
+$S_2(\rho_H) \in \mathbb{Z}_{\ge 0}$, raising the question of whether exact-integer $S_2$
+implies a flat (maximally mixed on its support) Schmidt spectrum across all R\'enyi orders
+$\alpha$, and how non-abelian group structure alters bipartite entanglement.
+
+In this paper we resolve both questions completely across the entire universe of groups of
+order~$16$ ($14$ isomorphism classes, $68$ index-$2$ subgroups in total---correcting earlier
+informal counts of $62$). We uncover a striking spectral phenomenon in the $1$-qubit Pauli
+group $D_8 \circ C_4$ ($\mathrm{SmallGroup}(16,13)$): an exact \emph{R\'enyi-$2$ integer
+mirage}, where $S_2 = 2$ bits holds \emph{identically} ($\Tr(\rho_H^2) = 1/4$) despite a
+non-uniform $6$-component Schmidt spectrum $(1/3, 1/3, 1/12, 1/12, 1/12, 1/12)$ whose third
+moment $\Tr(\rho_H^3) = 11/144$ strictly violates flatness ($11/144 > 1/16$).
+
+\section{General Exact Spectral Law for Rectangle Unions}\label{sec:spectral}
+
+\begin{definition}[Disjoint rectangle union]\label{def:rect}
+A $0$-$1$ bipartite incidence matrix $M$ is a \emph{disjoint rectangle union} of blocks
+$R = [(r_1, c_1), \dots, (r_B, c_B)]$ (with $r_i, c_i \ge 1$) if, up to row and column
+permutations, $M$ is block-diagonal with $B$ all-ones blocks $J_{r_i \times c_i}$ (graph
+theoretically, the bipartite graph of $M$ is $\bigsqcup_{i=1}^B K_{r_i, c_i}$). Let
+$A_i := r_i c_i$ be the area of block $i$ and $N := \sum_{i=1}^B A_i$ be the total number of
+ones.
+\end{definition}
+
+Because every block $J_{r_i \times c_i}$ has rank~$1$ with unique nonzero singular value
+$\sqrt{r_i c_i} = \sqrt{A_i}$, the matrix $G_i = J_{r_i \times c_i} J_{r_i \times c_i}^\top = c_i J_{r_i \times r_i}$
+satisfies $G_i^k = c_i^k r_i^{k-1} J_{r_i \times r_i}$ for all $k \ge 1$, giving
+$\Tr(G_i^k) = r_i^k c_i^k = A_i^k$. In our Lean formalization (\texttt{RenyiEntanglement.Spectral}),
+we prove this exact rational-free integer identity directly without floating-point or real
+eigendecomposition:
+
+\begin{theorem}[Exact Integer Moment Law and Flat Dyadic Collapse]\label{thm:moments}
+Let $M$ be a disjoint rectangle union with block dimensions $(r_1,c_1),\dots,(r_B,c_B)$,
+areas $A_i = r_i c_i$, and total mass $N = \sum_{i=1}^B A_i > 0$. Then:
+\begin{enumerate}
+  \item For every integer $k \ge 1$,
+  \begin{equation}\label{eq:moment}
+    \Tr\bigl((M M^\top)^k\bigr) = \sum_{i=1}^B A_i^k,
+    \qquad\text{equivalently}\qquad
+    N^k \Tr(\rho^k) = \sum_{i=1}^B A_i^k.
+  \end{equation}
+  \item If all blocks have equal area $A_i = w$ (flat rectangle union), then for every $k \ge 1$,
+  \[
+    B^{k-1} \Tr\bigl((M M^\top)^k\bigr) = N^k,
+    \qquad\text{i.e.,}\qquad
+    \Tr(\rho^k) = B^{1-k}.
+  \]
+  \item In particular, when $A_i = w$ and $B = 2^m$ is a power of~$2$, every R\'enyi order
+  satisfies $\Tr(\rho^k) = (2^m)^{1-k}$, so $S_\alpha(\rho) = m \in \mathbb{Z}_{\ge 0}$ bits
+  for \emph{all} $\alpha \in [0,\infty]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By block-diagonality of $M M^\top = \bigoplus_{i=1}^B c_i J_{r_i \times r_i}$, induction on
+$k \ge 1$ gives $(c_i J_{r_i \times r_i})^k = c_i^k r_i^{k-1} J_{r_i \times r_i}$, whose trace
+is $r_i \cdot c_i^k r_i^{k-1} = (r_i c_i)^k = A_i^k$ (formalized in
+\texttt{rect\_gram\_power\_trace} and \texttt{rectUnion\_kth\_moment}). Summing over
+$i = 1, \dots, B$ yields~\eqref{eq:moment}. When $A_i = w$ for all $i$, $N = B w$ and
+$B^{k-1} \sum_{i=1}^B w^k = B^{k-1} (B w^k) = (B w)^k = N^k$
+(\texttt{flat\_rect\_all\_renyi\_exact} and \texttt{dyadic\_flat\_rect\_exact\_integer\_bits}).
+\end{proof}
+
+\section{The Pauli R\'enyi-2 Integer Mirage}\label{sec:pauli}
+
+Can a \emph{non-flat} rectangle union mimic an exact integer R\'enyi-$2$ entropy? The answer is
+dramatically yes, and it arises naturally inside the $4$-AP extremizer ensemble of the
+$1$-qubit Pauli group $D_8 \circ C_4$ ($\mathrm{SmallGroup}(16,13)$).
+
+\begin{theorem}[Pauli R\'enyi-$2$ Integer Mirage]\label{thm:pauli}
+Consider the $6$-block non-flat rectangle union
+$R_{\mathrm{Pauli}} = 2 K_{16,16} \sqcup 4 K_{8,8}$ (two blocks of area $256$ and four blocks
+of area $64$, total mass $N = 2\cdot 256 + 4\cdot 64 = 768$). Its normalized density matrix
+$\rho$ has Schmidt eigenvalues
+\[
+  \mathrm{spec}(\rho) = \Bigl(\frac{1}{3},\; \frac{1}{3},\; \frac{1}{12},\; \frac{1}{12},\; \frac{1}{12},\; \frac{1}{12}\Bigr),
+\]
+satisfying:
+\begin{align*}
+  \Tr(\rho^2) &= 2\cdot\frac{1}{9} + 4\cdot\frac{1}{144} = \frac{36}{144} = \frac{1}{4}
+    \quad\Longrightarrow\quad S_2(\rho) = -\log_2\Bigl(\frac{1}{4}\Bigr) = 2 \in \mathbb{Z}, \\
+  \Tr(\rho^3) &= 2\cdot\frac{1}{27} + 4\cdot\frac{1}{1728} = \frac{132}{1728} = \frac{11}{144} > \frac{1}{16}
+    \quad\Longrightarrow\quad S_3(\rho) = \frac{1}{2}\log_2\Bigl(\frac{144}{11}\Bigr) \approx 1.855 < 2, \\
+  S_0(\rho) &= \log_2 6 \approx 2.585 > 2,
+  \qquad
+  S_1(\rho) = \frac{2}{3}\log_2 3 + \frac{1}{3}\log_2 12 = \frac{2}{3} + \log_2 3 \approx 2.252 > 2.
+\end{align*}
+In exact integer arithmetic (verified in \texttt{pauli\_renyi2\_mirage\_theorem} with zero axioms):
+\[
+  4 \cdot \Tr\bigl((M M^\top)^2\bigr) = 768^2,
+  \qquad
+  144 \cdot \Tr\bigl((M M^\top)^3\bigr) = 11 \cdot 768^3,
+  \qquad
+  16 \cdot \Tr\bigl((M M^\top)^3\bigr) > 768^3.
+\]
+\end{theorem}
+
+\begin{remark}
+Theorem~\ref{thm:pauli} refutes any heuristic that diagnoses flat entanglement from $S_2 \in \mathbb{Z}$
+alone: a two-level eigenvalue ratio $4:1$ with multiplicities $(2, 4)$ produces an accidental
+algebraic cancellation $\frac{2}{9} + \frac{4}{144} = \frac{1}{4}$ at order $\alpha = 2$, while
+the full R\'enyi curve $\alpha \mapsto S_\alpha(\rho)$ is strictly decreasing across
+$S_0 > S_1 > S_2 = 2 > S_3 > S_\infty = \log_2 3$.
+\end{remark}
+
+\section{Complete Order-16 Atlas: All 14 Groups and All 68 Index-2 Cuts}\label{sec:atlas}
+
+There are exactly $14$ isomorphism classes of groups of order~$16$ ($5$ abelian and $9$
+non-abelian)~\cite{GAPSmallGroups}. We construct explicit $16 \times 16$ multiplication tables
+for all $14$ groups in \texttt{RenyiEntanglement.\allowbreak Groups16}, verify all group axioms
+(associativity, identity, inverses, exact element-order spectra, and exact index-$2$ subgroup
+counts summing to $1+3+3+7+15+3+3+3+3+3+7+7+7+3 = 68$), exhaustively certify both $\alpha_4(G)$
+(verifying zero $4$-AP-free sets of size $\alpha_4(G)+1$) and the full extremizer set
+$\mathcal{E}_4(G)$, and compute exact reduced fractions $(\Tr(\rho_H^2), \Tr(\rho_H^3))$,
+rectangularity (whether every connected component of the bipartite graph is complete bipartite),
+and connected-component count $B$ for \emph{every single one} of the $68$ index-$2$ cuts.
+
+\begin{theorem}[Complete $68$-Cut Order-$16$ Four-Phase Dichotomy]\label{thm:atlas}
+Across all $14$ isomorphism classes of groups of order~$16$ and all $68$ of their index-$2$
+subgroups, the exact $4$-AP extremizer invariants and bipartite entanglement signatures are
+given verbatim by Table~\ref{tab:atlas}. In particular:
+\begin{enumerate}
+  \item \textbf{Abelian Universality ($29/29 = 100\%$):} Every index-$2$ subgroup of every
+  abelian group of order~$16$ yields a flat dyadic rectangle union with exact integer R\'enyi
+  entropies $S_\alpha \in \{0, 1, 3\}$ bits for all $\alpha$.
+  \item \textbf{Exact $4$-Phase Partition ($56 + 3 + 6 + 3 = 68$):}
+  \begin{itemize}
+    \item $56$ cuts are \emph{Flat Dyadic Integer} ($29$ abelian $+$ $27$ non-abelian);
+    \item $3$ cuts are \emph{Pauli R\'enyi-$2$ Integer Mirage} (all in $D_8 \circ C_4$,
+          $\Tr(\rho^2) = 1/4$, $\Tr(\rho^3) = 11/144$, rect, $B=6$);
+    \item $6$ cuts are \emph{Non-Flat Rectangular} ($3$ in $D_8 \circ C_4$ with
+          $\Tr(\rho^2) = 5/18$; $2$ in $SD_{16}$ with $\Tr(\rho^2) = 145/578$; $1$ in $SD_{16}$
+          with $\Tr(\rho^2) = 41/578$);
+    \item $3$ cuts are \emph{Genuine Non-Rectangular} ($2$ in $C_4 \rtimes C_4$ with
+          $\Tr(\rho^2) = 2/9$, $\Tr(\rho^3) = 17/288$, $B=9$; $1$ in $D_8 \circ C_4$ with
+          $\Tr(\rho^2) = 7/12$, $\Tr(\rho^3) = 61/144$, $B=4$).
+  \end{itemize}
+  \item \textbf{Pauli Three-Phase Singularity:} $D_8 \circ C_4$ is the unique group of
+  order~$16$ simultaneously realizing three distinct phases across its $7$ index-$2$ cuts
+  ($3$ Mirage $+$ $3$ Non-Flat Rectangular $+$ $1$ Non-Rectangular), with strictly ordered
+  purities $1/4 < 5/18 < 7/12$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete kernel-verified $4$-AP entanglement atlas for all $14$ groups of order~$16$ ($68$ index-$2$ cuts).}
+\label{tab:atlas}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrr>{\raggedright\arraybackslash}p{2.65in}l@{}}
+\toprule
+Group & SG & $\alpha_4$ & $|\mathcal{E}_4|$ & $\#H$ & Phase & Exact Cut Signatures $(\Tr\rho^2,\; \Tr\rho^3,\; \text{type},\; B)$ & Mult. \\
+\midrule
+$C_{16}$ & $(16,1)$ & $8$ & $256$ & $1$ & Flat & $(1/2, 1/4, \text{rect}, 2)$ & $1$ \\
+$C_4 \times C_4$ & $(16,2)$ & $10$ & $64$ & $3$ & Flat & $(1/8, 1/64, \text{rect}, 8)$ & $3$ \\
+$C_8 \times C_2$ & $(16,5)$ & $10$ & $32$ & $3$ & Flat & $(1/2, 1/4, \text{rect}, 2)$; $(1/8, 1/64, \text{rect}, 8)$ & $1, 2$ \\
+$C_4 \times C_2^2$ & $(16,10)$ & $12$ & $32$ & $7$ & Flat & $(1/2, 1/4, \text{rect}, 2)$ & $7$ \\
+$C_2^4$ & $(16,14)$ & $16$ & $1$ & $15$ & Flat & $(1, 1, \text{rect}, 1)$ & $15$ \\
+\midrule
+$(C_4{\times}C_2){\rtimes}C_2$ & $(16,3)$ & $12$ & $8$ & $3$ & Flat & $(1/2, 1/4, \text{rect}, 2)$ & $3$ \\
+$C_4 \rtimes C_4$ & $(16,4)$ & $10$ & $192$ & $3$ & Mixed & $(1/2, 1/4, \text{rect}, 2)$; $(2/9, 17/288, \text{non-rect}, 9)$ & $1, 2$ \\
+$M_{16}$ & $(16,6)$ & $10$ & $32$ & $3$ & Flat & $(1/2, 1/4, \text{rect}, 2)$; $(1/8, 1/64, \text{rect}, 8)$ & $1, 2$ \\
+$D_{16}$ & $(16,7)$ & $10$ & $256$ & $3$ & Flat & $(1, 1, \text{rect}, 1)$; $(1/4, 1/16, \text{rect}, 4)$ & $1, 2$ \\
+$SD_{16}$ & $(16,8)$ & $8$ & $2176$ & $3$ & Non-Flat & $(41/578, 113/19652, \text{rect}, 16)$; $(145/578, 73/1156, \text{rect}, 4)$ & $1, 2$ \\
+$Q_{16}$ & $(16,9)$ & $8$ & $1024$ & $3$ & Flat & $(1/2, 1/4, \text{rect}, 2)$; $(1/8, 1/64, \text{rect}, 8)$ & $1, 2$ \\
+$D_8 \times C_2$ & $(16,11)$ & $12$ & $64$ & $7$ & Flat & $(1, 1, \text{rect}, 1)$; $(1/4, 1/16, \text{rect}, 4)$ & $1, 6$ \\
+$Q_8 \times C_2$ & $(16,12)$ & $10$ & $256$ & $7$ & Flat & $(1/2, 1/4, \text{rect}, 2)$; $(1/4, 1/16, \text{rect}, 4)$ & $3, 4$ \\
+$D_8 \circ C_4$ & $(16,13)$ & $10$ & $768$ & $7$ & 3-Phase & $(1/4, 11/144, \text{rect}, 6)$ [Mirage]; $(5/18, 1/12, \text{rect}, 4)$; $(7/12, 61/144, \text{non-rect}, 4)$ & $3, 3, 1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\begin{corollary}[Complete Entanglement Separation of the Iso-Spectral Triple]\label{cor:triple}
+The three groups $C_4 \times C_4$, $Q_8 \times C_2$, and $C_4 \rtimes C_4$ have identical
+element-order spectrum $\{1^1, 2^3, 4^{12}\}$, identical right $4$-AP hyperedge count ($24$),
+and identical cap size $\alpha_4 = 10$
+(\texttt{iso\_\allowbreak triple\_\allowbreak identical\_\allowbreak spectrum\_\allowbreak and\_\allowbreak 4aps}),
+yet are strictly distinguished by their exact entanglement purities:
+\[
+  \frac{1}{8} \;\; (C_4 \times C_4)
+  \;<\; \frac{2}{9} \;\; (C_4 \rtimes C_4,\;\text{non-rect})
+  \;<\; \frac{1}{4} \;\; (Q_8 \times C_2)
+  \;<\; \frac{1}{2} \;\; (Q_8 \times C_2,\; C_4 \rtimes C_4).
+\]
+\end{corollary}
+
+\section{Lean~4.35.0 Multi-Kernel Verification Architecture}\label{sec:lean}
+
+The standalone Lean~4.35.0 package \texttt{RenyiEntanglement} comprises three zero-Mathlib
+modules (\texttt{Spectral.lean}, \texttt{Groups16.lean}, \texttt{Order16Atlas.lean}) with
+zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, and \emph{zero}
+\texttt{Classical.choice}. To achieve fast pure-kernel evaluation without GMP-hostile bitwise
+Peano recursion, all subset masks and exact Gram-matrix moment calculations ($\Tr(G^2)$ and
+$\Tr(G^3)$ via reduced integer ratios) are implemented using kernel-primitive arithmetic
+(\texttt{+}, \texttt{-}, \texttt{*}, \texttt{/}, \texttt{\%}, \texttt{Nat.gcd}) with
+structural-fuel recursion and $16$-way bucketed right-slice tables.
+
+Table~\ref{tab:axioms} records the verbatim axiom footprint from
+\texttt{lake env lean -DwarningAsError=true RenyiEntanglement/\allowbreak VerifyAxioms.lean}.
+Notice that \texttt{pauli\_\allowbreak renyi2\_\allowbreak mirage\_\allowbreak theorem},
+\texttt{all14\_\allowbreak group\_\allowbreak axioms},
+\texttt{iso\_\allowbreak triple\_\allowbreak identical\_\allowbreak spectrum\_\allowbreak and\_\allowbreak 4aps}, and
+\texttt{complete\_\allowbreak order16\_\allowbreak 68cut\_\allowbreak dichotomy} depend on \emph{no axioms whatsoever} (\texttt{[]}),
+every single group atlas theorem (\texttt{atlas\_C16} through \texttt{atlas\_SG16\_3}) uses at
+most \texttt{[propext]}, and the general algebraic theorems use strictly
+\texttt{[propext, Quot.sound]}. Every calculation is independently reproduced in pure Python
+exact rational arithmetic (\texttt{fractions.\allowbreak Fraction}) by
+\texttt{scripts/\allowbreak verify\_\allowbreak order16\_\allowbreak oracle.py}.
+
+\begin{table}[htbp]
+\centering
+\caption{Axiom audit of \texttt{RenyiEntanglement} (27 headline theorems, zero \texttt{Classical.choice}).}
+\label{tab:axioms}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.55in}>{\raggedright\arraybackslash}p{2.05in}l@{}}
+\toprule
+Theorem Group & Mathematical Scope & Exact Axioms \\
+\midrule
+\texttt{rect\_gram\_power\_trace}, \texttt{rectUnion\_kth\_moment} & Exact $k$-th moment law (all $k \ge 1$) & \texttt{[propext, Quot.sound]} \\
+\texttt{flat\_rect\_all\_renyi\_exact}, \texttt{dyadic\_flat\_rect\_...} & Flat \& dyadic all-$\alpha$ integer collapse & \texttt{[propext, Quot.sound]} \\
+\texttt{pauli\_renyi2\_mirage\_theorem}, \texttt{nonflat\_rect\_...} & Exact Pauli mirage & \emph{None} (\texttt{[]}) \\
+\texttt{iso\_triple\_purity\_strict\_chain}, \texttt{pauli\_three\_phase\_...} & Strict purity inequalities & \emph{None} (\texttt{[]}) \\
+\texttt{all14\_group\_axioms}, \texttt{each\_group\_index2\_counts} & All 14 groups \& 68 cuts & \emph{None} (\texttt{[]}) \\
+\texttt{iso\_triple\_identical\_spectrum\_\allowbreak and\_4aps}, \texttt{atlas\_C2\_4} & Iso-triple invariant identity & \emph{None} (\texttt{[]}) \\
+\texttt{atlas\_C16} \dots{} \texttt{atlas\_SG16\_3} (13 theorems) & Exhaustive $\alpha_4$, $|\mathcal{E}_4|$, all cuts & \texttt{[propext]} \\
+\texttt{complete\_order16\_68cut\_dichotomy} & Master $56+3+6+3=68$ dichotomy & \emph{None} (\texttt{[]}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Honest Verification Boundaries and Disclosure}\label{sec:boundaries}
+
+\begin{itemize}
+  \item \textbf{Kernel-proved in Lean~4.35.0:} Every algebraic theorem (Theorems~\ref{thm:moments}
+  and~\ref{thm:pauli}) and the complete exhaustive $14$-group, $68$-cut classification
+  (Theorem~\ref{thm:atlas} and Corollary~\ref{cor:triple})---including exact verification of
+  group axioms, upper bounds $\alpha_4(G)$ (zero solutions at $\alpha_4(G)+1$), full extremizer
+  counts $|\mathcal{E}_4(G)|$, exact reduced fractions $\Tr(\rho_H^2)$ and $\Tr(\rho_H^3)$,
+  rectangularity, and component counts---are proved inside the Lean~4.35.0 kernel without
+  \texttt{Classical.choice}.
+  \item \textbf{Real-valued logarithmic approximations:} Decimal values such as
+  $S_3 \approx 1.855$ and $S_1 \approx 2.252$ in Section~\ref{sec:pauli} are standard numerical
+  illustrations of the exact kernel-proved rational moment identities ($11/144 > 1/16$, etc.).
+  \item \textbf{Open problem status:} Erd\H{o}s Problem~\#142 remains open; this paper classifies
+  order-$16$ finite-group $4$-AP extremizer ensembles and does not claim asymptotic progress on
+  $r_k(N)$ over $\mathbb{Z}$.
+  \item \textbf{AI-assistance disclosure:} AI-assisted exploration, Lean~4 formalization, and
+  LaTeX preparation were performed under the direction and verification oversight of the author,
+  with all formal claims checked independently by Lean~4.35.0, \texttt{leanchecker},
+  \texttt{nanoda\_bin}, and the standalone Python exact-rational oracle.
+\end{itemize}
+
+\begin{thebibliography}{9}
+
+\bibitem{Erdos1974}
+P.~Erd\H{o}s,
+\emph{Problems and results on combinatorial number theory},
+in \emph{A Survey of Combinatorial Theory}, North-Holland, Amsterdam, 1973, pp.~117--138;
+see also Erd\H{o}s Problems database, Problem~\#142,
+\url{https://www.erdosproblems.com/142}.
+
+\bibitem{GAPSmallGroups}
+H.~U.~Besche, B.~Eick, and E.~A.~O'Brien,
+\emph{A millennium project: constructing small groups},
+Internat. J. Algebra Comput. \textbf{12} (2002), no.~5, 623--644.
+
+\bibitem{Renyi1961}
+A.~R\'enyi,
+\emph{On measures of entropy and information},
+in \emph{Proceedings of the Fourth Berkeley Symposium on Mathematical Statistics and
+Probability}, Vol.~1, University of California Press, Berkeley, 1961, pp.~547--561.
+
+\end{thebibliography}
+
+\end{document}

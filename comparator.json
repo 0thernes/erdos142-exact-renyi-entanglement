@@ -1,0 +1,20 @@
+{
+  "schema_version": "palomar-comparator-0.4",
+  "package": "RenyiEntanglement",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "challenge": "lean/Challenge.lean",
+  "solution": "lean/Solution.lean",
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "forbid_sorry": true,
+  "forbid_native_decide": true,
+  "forbid_custom_axioms": true,
+  "targets": [
+    "RenyiEntanglement.Challenge.rectUnion_kth_moment_target",
+    "RenyiEntanglement.Challenge.flat_rect_all_renyi_exact_target",
+    "RenyiEntanglement.Challenge.pauli_renyi2_mirage_target",
+    "RenyiEntanglement.Challenge.pauli_three_phase_atlas_target"
+  ]
+}

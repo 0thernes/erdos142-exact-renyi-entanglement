@@ -1,0 +1,10 @@
+name = "RenyiEntanglement"
+version = "1.0.0"
+defaultTargets = ["RenyiEntanglement"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "RenyiEntanglement"
+roots = ["RenyiEntanglement"]

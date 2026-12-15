@@ -1,0 +1,27 @@
+'RenyiEntanglement.rect_gram_power_trace' depends on axioms: [propext, Quot.sound]
+'RenyiEntanglement.rectUnion_kth_moment' depends on axioms: [propext, Quot.sound]
+'RenyiEntanglement.flat_rect_all_renyi_exact' depends on axioms: [propext, Quot.sound]
+'RenyiEntanglement.dyadic_flat_rect_exact_integer_bits' depends on axioms: [propext, Quot.sound]
+'RenyiEntanglement.pauli_renyi2_mirage_theorem' does not depend on any axioms
+'RenyiEntanglement.nonflat_rect_exact_moments' does not depend on any axioms
+'RenyiEntanglement.iso_triple_purity_strict_chain' does not depend on any axioms
+'RenyiEntanglement.pauli_three_phase_strict_chain' does not depend on any axioms
+'RenyiEntanglement.Order16.all14_group_axioms' does not depend on any axioms
+'RenyiEntanglement.Order16.each_group_index2_counts' does not depend on any axioms
+'RenyiEntanglement.Order16.abelian_partition_exact' does not depend on any axioms
+'RenyiEntanglement.Order16.iso_triple_identical_spectrum_and_4aps' does not depend on any axioms
+'RenyiEntanglement.Order16.atlas_C16' depends on axioms: [propext]
+'RenyiEntanglement.Order16.atlas_C4xC4' depends on axioms: [propext]
+'RenyiEntanglement.Order16.atlas_C8xC2' depends on axioms: [propext]
+'RenyiEntanglement.Order16.atlas_C4xC2xC2' depends on axioms: [propext]
+'RenyiEntanglement.Order16.atlas_C2_4' does not depend on any axioms
+'RenyiEntanglement.Order16.atlas_Q8xC2' depends on axioms: [propext]
+'RenyiEntanglement.Order16.atlas_C4_C4' depends on axioms: [propext]
+'RenyiEntanglement.Order16.atlas_Pauli' depends on axioms: [propext]
+'RenyiEntanglement.Order16.atlas_SD16' depends on axioms: [propext]
+'RenyiEntanglement.Order16.atlas_D16' depends on axioms: [propext]
+'RenyiEntanglement.Order16.atlas_M16' depends on axioms: [propext]
+'RenyiEntanglement.Order16.atlas_Q16' depends on axioms: [propext]
+'RenyiEntanglement.Order16.atlas_D8xC2' depends on axioms: [propext]
+'RenyiEntanglement.Order16.atlas_SG16_3' depends on axioms: [propext]
+'RenyiEntanglement.Order16.complete_order16_68cut_dichotomy' does not depend on any axioms

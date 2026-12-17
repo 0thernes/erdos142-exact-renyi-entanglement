@@ -2,7 +2,9 @@ cff-version: 1.2.0
 message: "If you use this formalization or preprint, please cite it as below."
 type: software
 title: "Exact-Integer Renyi-alpha Entanglement Splitting, the Pauli Renyi-2 Mirage, and the Complete Order-16 Subgroup Dichotomy for 4-AP-Free Extremizer Ensembles"
-version: "1.0.0"
+version: "1.0.1"
+commit: "079836a271ad20d59cee01f79c45f5e0f1a3abf2"
+doi: "10.5281/zenodo.25241434"
 date-released: "2026-12-15"
 authors:
   - family-names: "Donahue"
